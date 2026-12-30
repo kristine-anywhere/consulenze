@@ -4,6 +4,7 @@ Pagina di prenotazione di Anywhere Architecture: GitHub Pages per le pagine, App
 
 - `index.html`: scelta, caso, contatti, calendario
 - `questionario.html`: questionario della FATTIBILITÀ (si apre dal link nell'email)
+- `incarico.html`: lettura e firma dell'incarico, con documento di identità e due codici via email
 - `rinuncia.html`: policy di rinuncia e no show, recesso
 - `fattura.js`: campi e controlli dei dati per la fattura
 - `config.js`: indirizzo della Web App
@@ -22,11 +23,14 @@ Se cambi lo script: **Gestisci deployment > Modifica > Nuova versione**, così l
 
 **Database generale.** In **Impostazioni progetto > Proprietà script** aggiungi `DATABASE` con l'id del foglio dello studio. Chi prenota entra in CLIENTI come `lead` e diventa `cliente attuale` quando segni **Pagata**. Se c'è già (stessa email, partita IVA o telefono) la sua riga viene solo completata, mai sovrascritta. Il codice fiscale dei privati va in ANAGRAFICA_RISERVATA. Senza la proprietà il collegamento è spento.
 
+**Incarico.** Il testo sta in `testoIncarico_`. Sede, PEC e polizza si leggono dalla tab CONFIG del database (`INCARICO_SEDE`, `INCARICO_PEC`, `INCARICO_POLIZZA`), insieme a `STUDIO_PIVA`, `STUDIO_CF` e `STUDIO_ORDINE`: qui non si scrivono perché il repository è pubblico. Alla firma lo script registra la riga in LAVORI con il prossimo progressivo `Disc.AA-NN`, salva la prova nella scheda **Incarichi** e manda il PDF a cliente e studio.
+
 ## 3. Pagine
 **Settings > Pages > Deploy from a branch > main / (root)**. Con il piano gratuito il repository deve essere pubblico.
 
 ## Ogni giorno
-Quando arriva un pagamento, nel foglio scegli **Pagata**: il cliente riceve conferma, invito e link Meet. **Scaduta** libera l'orario. I dati per la fattura sono nella scheda **Fatture**: emetti quelle con la data in "Pagata il". Dopo 24 ore senza pagamento o questionario ricevi un promemoria.
+Quando arriva un pagamento, nel foglio scegli **Pagata**: il cliente riceve conferma, invito e link Meet. **Scaduta** libera l'orario. I dati per la fattura sono nella scheda **Fatture**: emetti quelle con la data in "Pagata il". Dopo 24 ore senza questionario, firma o pagamento ricevi un promemoria.
+Quando un cliente firma ricevi due email: una con il PDF dell'incarico, da tenere, e una con il documento di identità. Verifica il documento, scrivi "Sì" nella scheda **Incarichi** e cancella la seconda email anche dal cestino.
 Gli impegni segnati "Occupato" in uno qualsiasi dei tuoi calendari Google non sono prenotabili. Gli orari di apertura stanno in `REGOLE`, in cima allo script.
 
 **Ferie o malattia:** crea nel calendario un evento di tutto il giorno, anche su più giorni, con FERIE o MALATTIA nel titolo. Quelle date spariscono dalla pagina. Gli appuntamenti già presi restano: vanno spostati a mano.

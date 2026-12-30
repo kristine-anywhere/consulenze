@@ -10,7 +10,9 @@ const TL = {
  "s1": "Ang space",
  "s2": "Mga documenti",
  "s3": "Ang project mo",
- "nota": "Pagkatapos ipadala, magbubukas ang page ng bayad.",
+ "nota": "Pagkatapos, babasahin at pipirmahan mo ang incarico: ihanda ang documento di identità mo. Magbabayad ka lang pagkatapos pumirma.",
+ "docnota": "Kailangan ko ang mga ito bago ang video call: kung wala, hindi makakapagsimula ang studio. Pagkatapos ng call, puwede akong humingi ng iba pa.",
+ "cartella1": "Puwede mo ring ipadala sa pag-reply sa email na natanggap mo.",
  "indirizzo": "Kumpletong address",
  "indirizzoP": "Via, numero civico, Comune",
  "uso": "Ano ang gusto mong gawin dito?",
@@ -43,9 +45,9 @@ const TL = {
  "domandeP": "Ang tatlong pinakamahalaga, sunod-sunod"
 };
 const MSG = {
-  it: { manca:"Questa risposta mi serve per l'analisi", invio:"Invio in corso...", b:p => "Invia e paga " + p, fatto:"Ricevuto!", paga:"Ti porto alla pagina di pagamento. Il link è anche nella tua email.", attesa:"Il pagamento si completa dal link che ti mando via email. Poi l'appuntamento è confermato.", vai:"Vai al pagamento", demo:"In questa anteprima il viaggio finisce qui: online si apre la pagina di pagamento Stripe.",
+  it: { docs:"Scegli almeno una risposta", manca:"Questa risposta mi serve per l'analisi", invio:"Invio in corso...", b:() => "Invia e vai alla firma", fatto:"Ricevuto!", paga:"Ora leggi e firma l'incarico, poi paghi. Il link è anche nella tua email.", attesa:"Firma e pagamento si completano dal link che ti mando via email.", vai:"Vai alla firma", demo:"In questa anteprima il viaggio finisce qui: online si passa alla firma e poi al pagamento Stripe.",
     link:"Questo link non è più valido. Aprilo dall'ultima email che ti ho mandato, oppure scrivimi su Instagram, @anywhere.architecture.", altro:"L'invio non è riuscito. Le tue risposte sono ancora qui: riprova tra poco, oppure scrivimi su Instagram, @anywhere.architecture." },
-  tl: { manca:"Kailangan ko ang sagot na ito para sa analisi", invio:"Ipinapadala...", b:p => "Ipadala at magbayad ng " + p, fatto:"Natanggap ko!", paga:"Dadalhin kita sa page ng bayad. Nasa email mo rin ang link.", attesa:"Magbabayad ka gamit ang link na ie-email ko. Pagkatapos, confirmed na ang appointment.", vai:"Pumunta sa bayad", demo:"Sa preview na ito, hanggang dito lang: online, magbubukas ang Stripe page.",
+  tl: { docs:"Pumili ng kahit isang sagot", manca:"Kailangan ko ang sagot na ito para sa analisi", invio:"Ipinapadala...", b:() => "Ipadala at pumirma", fatto:"Natanggap ko!", paga:"Basahin at pirmahan ngayon ang incarico, saka magbayad. Nasa email mo rin ang link.", attesa:"Pipirma at magbabayad ka gamit ang link na ie-email ko.", vai:"Pumunta sa pirma", demo:"Sa preview na ito, hanggang dito lang: online, pipirma ka at magbubukas ang Stripe page.",
     link:"Hindi na valid ang link na ito. Buksan mula sa huling email ko, o mag-message sa Instagram, @anywhere.architecture.", altro:"Hindi naipadala. Nandito pa ang mga sagot mo: subukan ulit mamaya, o mag-message sa Instagram, @anywhere.architecture." }
 };
 let lang = "it", sending = false;
@@ -62,6 +64,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   if (sending) return;
   const m = MSG[lang], bad = ["indirizzo", "uso", "domande"].filter(n => { const k = form.elements[n].value.trim().length > 2; segna(n, k ? "" : m.manca); return !k; });
+  const docs = $$("[name=documenti]:checked").length; segna("documenti", docs ? "" : m.docs); if (!docs) bad.push("documenti");
   bad.push(...Fattura.controlla(lang));
   $("#errore").hidden = true;
   if (bad.length) { const f = $(`[name=${bad[0]}]`); f.focus({ preventScroll:true }); f.closest(".q").scrollIntoView({ block:"center" }); return; }
@@ -71,10 +74,10 @@ form.addEventListener("submit", async e => {
   sending = true;
   const b = $("#invia"); b.disabled = true; b.textContent = m.invio;
   try {
-    const j = await invia(d), ok = j && /^https:\/\//.test(j.paga || "");
+    const j = await invia(d), ok = j && j.id, u = ok ? "incarico.html?id=" + encodeURIComponent(j.id) + (lang === "tl" ? "&lang=tl" : "") : "";
     form.hidden = true;
     $("#f1").textContent = m.fatto; $("#f2").textContent = !j ? m.demo : ok ? m.paga : m.attesa;
-    if (ok) { $("#f-link").href = j.paga; $("#f-link").textContent = m.vai; $("#f4").hidden = false; setTimeout(() => location.assign(j.paga), 2500); }
+    if (ok) { $("#f-link").href = u; $("#f-link").textContent = m.vai; $("#f4").hidden = false; setTimeout(() => location.assign(u), 2500); }
     $("#fatto").hidden = false; $("#fatto").focus({ preventScroll:true }); $("#fatto").scrollIntoView({ block:"center" });
   } catch (x) {
     console.error(x);

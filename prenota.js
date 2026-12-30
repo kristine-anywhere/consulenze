@@ -12,8 +12,8 @@ const TL = {
   racconto:"Ano ang tanong o duda mo?", raccontoP:"Ano ang gusto mong gawin at ano ang inaalala mo. Okay lang kahit hindi maayos ang pagkakasulat.",
   s3:"Paano kita mako-contact?", nome:"Pangalan at apelyido", telefono:"Telefono o WhatsApp", opt:"(opsyonal)",
   s4:"Kailan tayo magkikita?", n1:"Pagkatapos ng 18:00, may dagdag na 25% ang consulenza. Sa weekend at holiday sa Italia, 45%.",
-  n2:"Wala ka pang babayaran ngayon. Makakatanggap ka ng email na may questionario: kapag nasagutan mo na, magbubukas ang page ng bayad.",
-  n3:"Confirmed lang ang appointment kapag kumpleto na ang questionario at bayad.",
+  n2:"Wala ka pang babayaran ngayon. Makakatanggap ka ng email na may questionario: kapag nasagutan mo na, pipirmahan mo ang incarico at magbubukas ang page ng bayad.",
+  n3:"Bago ang video call, kailangan ko ang questionario at mga documenti. Confirmed lang ang appointment kapag kumpleto na ang questionario, pirma at bayad.",
   n4:"Labinlimang minuto sa telepono, libre. Ako ang tatawag sa number na iiwan mo.",
   rate:"Makikita mo sa page ng bayad ang mga paraan ng pagbabayad na available para sa iyo.",
   leg:"Weekend at holiday, +45%", fuso:"Oras sa Italia.",
@@ -25,31 +25,31 @@ const MSG = {
   it: { scegli:"Scegli una risposta", luogo:"Scrivi almeno il Comune", racconto:"Raccontami qualcosa in più, bastano due righe", nome:"Scrivi il tuo nome", email:"Controlla l'email, sembra incompleta", telefono:"Per la telefonata mi serve il tuo numero", conferma:"Serve la tua conferma per procedere", slot:"Scegli giorno e ora",
     invio:"Invio in corso...", carico:"Cerco gli orari liberi...", vuoto:"Non ci sono orari liberi nelle prossime settimane. Scrivimi su Instagram, @anywhere.architecture.", noOrari:"Non riesco a leggere il calendario. Ricarica la pagina o scrivimi su Instagram, @anywhere.architecture.", ore:"Orari per ",
     err: { occupato:"Quell'orario è appena stato preso. Scegline un altro, i tuoi dati sono ancora qui.", aperte:"Hai già due prenotazioni da completare con questa email. Controlla la posta, anche nello spam.", altro:"L'invio non è riuscito. I tuoi dati sono ancora qui: riprova tra poco, oppure scrivimi su Instagram, @anywhere.architecture." },
-    bott: { "SMART":p => "Prenota e paga " + p, "FATTIBILITÀ":() => "Prenota l'appuntamento", "CALL 15 MIN":() => "Prenota la telefonata" },
-    sotto: { "SMART":"Dopo l'invio si apre la pagina di pagamento.", "FATTIBILITÀ":"Prenotare ora non costa nulla.", "CALL 15 MIN":"La telefonata è gratuita e non ti impegna." },
+    bott: { "SMART":() => "Prenota e vai alla firma", "FATTIBILITÀ":() => "Prenota l'appuntamento", "CALL 15 MIN":() => "Prenota la telefonata" },
+    sotto: { "SMART":"Poi leggi e firmi l'incarico, tieni a portata di mano un documento di identità. Paghi solo dopo la firma.", "FATTIBILITÀ":"Prenotare ora non costa nulla.", "CALL 15 MIN":"La telefonata è gratuita e non ti impegna." },
     gratis:"Gratis",
     fatto: {
-      paga:["Ci siamo quasi","Ho bloccato per te: ","Ti porto alla pagina di pagamento. Il link è anche nella tua email.","Vai al pagamento"],
+      paga:["Ci siamo quasi","Ho bloccato per te: ","Ora leggi e firma l'incarico, poi paghi. Il link è anche nella tua email.","Vai alla firma"],
       attesa:["Ci siamo quasi","Ho bloccato per te: ","Il pagamento si completa dal link che ti mando via email. Se non la vedi, controlla lo spam.",""],
-      quest:["Manca un passo","Ho bloccato per te: ","Ti ho mandato un'email con il questionario. Compilalo per arrivare al pagamento e confermare. Se non la vedi, controlla lo spam.",""],
+      quest:["Manca un passo","Ho bloccato per te: ","Ti ho mandato un'email con il questionario. Compilalo per arrivare a firma e pagamento. Se non la vedi, controlla lo spam.",""],
       call:["Prenotata!","Ci sentiamo ","Ti ho mandato la conferma via email. Se non la vedi, controlla lo spam.",""],
       pagato:["Grazie!","Controllo il pagamento e ti mando la conferma via email, con il link alla video call.","Intanto, se puoi, aspetta a firmare.",""],
-      demoPaga:"In questa anteprima il viaggio finisce qui: online si apre la pagina di pagamento Stripe da ", demoQ:"In questa anteprima l'email non parte, ma puoi vedere il questionario.", vediQ:"Vedi il questionario" },
+      demoPaga:"In questa anteprima il viaggio finisce qui: online si passa alla firma dell'incarico e poi al pagamento Stripe da ", demoQ:"In questa anteprima l'email non parte, ma puoi vedere il questionario.", vediQ:"Vedi il questionario" },
     giorni:["Lu","Ma","Me","Gi","Ve","Sa","Do"], loc:"it-IT",
     hint:["Ogni risposta accende un pezzo del disegno","Bene, si comincia","Il quartiere prende forma","Luce accesa al piano di sotto","Quasi arrivati","Tutto acceso, manca solo l'invio"] },
   tl: { scegli:"Pumili ng sagot", luogo:"Isulat kahit ang Comune lang", racconto:"Magkuwento ka pa ng kaunti, kahit dalawang linya", nome:"Isulat ang pangalan mo", email:"Paki-check ang email, parang kulang", telefono:"Kailangan ko ang number mo para matawagan ka", conferma:"Kailangan ang kumpirma mo para magpatuloy", slot:"Pumili ng araw at oras",
     invio:"Ipinapadala...", carico:"Hinahanap ang mga bakanteng oras...", vuoto:"Walang bakanteng oras sa mga susunod na linggo. Mag-message sa Instagram, @anywhere.architecture.", noOrari:"Hindi mabasa ang calendar. I-reload ang page o mag-message sa Instagram, @anywhere.architecture.", ore:"Mga oras sa ",
     err: { occupato:"May nakakuha na ng oras na iyon. Pumili ng iba, nandito pa ang mga sagot mo.", aperte:"May dalawang booking ka pang hindi tapos gamit ang email na ito. Paki-check ang email, pati ang spam.", altro:"Hindi naipadala. Nandito pa ang mga sagot mo: subukan ulit mamaya, o mag-message sa Instagram, @anywhere.architecture." },
-    bott: { "SMART":p => "Mag-book at magbayad ng " + p, "FATTIBILITÀ":() => "I-book ang appointment", "CALL 15 MIN":() => "I-book ang tawag" },
-    sotto: { "SMART":"Pagkatapos nito, magbubukas ang page ng bayad.", "FATTIBILITÀ":"Walang bayad ang pag-book ngayon.", "CALL 15 MIN":"Libre ang tawag at walang obligasyon." },
+    bott: { "SMART":() => "Mag-book at pumirma", "FATTIBILITÀ":() => "I-book ang appointment", "CALL 15 MIN":() => "I-book ang tawag" },
+    sotto: { "SMART":"Pagkatapos, babasahin at pipirmahan mo ang incarico, ihanda ang documento di identità mo. Magbabayad ka lang pagkatapos pumirma.", "FATTIBILITÀ":"Walang bayad ang pag-book ngayon.", "CALL 15 MIN":"Libre ang tawag at walang obligasyon." },
     gratis:"Libre",
     fatto: {
-      paga:["Malapit na","Naka-reserve na para sa iyo: ","Dadalhin kita sa page ng bayad. Nasa email mo rin ang link.","Pumunta sa bayad"],
+      paga:["Malapit na","Naka-reserve na para sa iyo: ","Basahin at pirmahan ngayon ang incarico, saka magbayad. Nasa email mo rin ang link.","Pumunta sa pirma"],
       attesa:["Malapit na","Naka-reserve na para sa iyo: ","Magbabayad ka gamit ang link na ie-email ko. Kung hindi mo makita, paki-check ang spam.",""],
-      quest:["Isang hakbang na lang","Naka-reserve na para sa iyo: ","Nag-email ako ng questionario. Sagutan ito para makarating sa bayad at ma-confirm. Kung hindi mo makita, paki-check ang spam.",""],
+      quest:["Isang hakbang na lang","Naka-reserve na para sa iyo: ","Nag-email ako ng questionario. Sagutan ito para makarating sa pirma at bayad. Kung hindi mo makita, paki-check ang spam.",""],
       call:["Naka-book na!","Mag-usap tayo sa ","Nag-email ako ng confirmation. Kung hindi mo makita, paki-check ang spam.",""],
       pagato:["Salamat!","Iche-check ko ang bayad at ie-email ko ang confirmation na may link ng video call.","Habang naghihintay, huwag munang pumirma kung puwede.",""],
-      demoPaga:"Sa preview na ito, hanggang dito lang: online, magbubukas ang Stripe page na ", demoQ:"Sa preview na ito walang ipapadalang email, pero puwede mong makita ang questionario.", vediQ:"Tingnan ang questionario" },
+      demoPaga:"Sa preview na ito, hanggang dito lang: online, pipirma ka ng incarico at magbubukas ang Stripe page na ", demoQ:"Sa preview na ito walang ipapadalang email, pero puwede mong makita ang questionario.", vediQ:"Tingnan ang questionario" },
     giorni:["Lu","Ma","Mi","Hu","Bi","Sa","Li"], loc:"fil-PH",
     hint:["Bawat sagot ay nagbibigay-kulay sa drawing","Ayos, simula na","Nabubuo na ang lugar","May ilaw na sa ibaba","Malapit na","Kumpleto na, ipadala na lang"] }
 };
@@ -227,7 +227,7 @@ form.addEventListener("submit", async e => {
     if (tipo === "CALL 15 MIN") fine("call", d.slot);
     else if (tipo === "FATTIBILITÀ") j ? fine("quest", d.slot) : fine("quest", d.slot, "questionario.html" + (lang === "tl" ? "?lang=tl" : ""), f.demoQ);
     else if (!j) fine("attesa", d.slot, "", f.demoPaga + euro(prezzo()) + ".");
-    else if (/^https:\/\//.test(j.paga || "")) { fine("paga", d.slot, j.paga); setTimeout(() => location.assign(j.paga), 2500); }
+    else if (j.id) { const u = "incarico.html?id=" + encodeURIComponent(j.id) + (lang === "tl" ? "&lang=tl" : ""); fine("paga", d.slot, u); setTimeout(() => location.assign(u), 2500); }
     else fine("attesa", d.slot);
   } catch (x) {
     console.error(x);

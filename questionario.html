@@ -50,6 +50,7 @@
   <fieldset><legend><h2 data-i="s2">I documenti</h2></legend>
     <div class="box">
       <div class="q" role="group" aria-labelledby="l-documenti"><span class="lab" id="l-documenti" data-i="documenti">Quali documenti hai già?</span>
+        <p class="opt" style="margin:-4px 0 12px" data-i="docnota">Mi servono prima della video call: senza, lo studio non può partire. Dopo la call posso chiedertene altri.</p>
         <div class="chips">
           <label class="chip"><input class="r" type="checkbox" name="documenti" value="Planimetria"><span data-i="documenti0">Planimetria</span></label>
           <label class="chip"><input class="r" type="checkbox" name="documenti" value="Visura catastale"><span data-i="documenti1">Visura catastale</span></label>
@@ -58,9 +59,9 @@
           <label class="chip"><input class="r" type="checkbox" name="documenti" value="Annuncio"><span data-i="documenti4">Annuncio</span></label>
           <label class="chip"><input class="r" type="checkbox" name="documenti" value="Foto"><span data-i="documenti5">Foto</span></label>
           <label class="chip"><input class="r" type="checkbox" name="documenti" value="Ancora nessuno"><span data-i="documenti6">Ancora nessuno</span></label>
-        </div></div>
+        </div><p class="err" data-e="documenti" hidden></p></div>
       <div class="q"><label for="cartella"><span data-i="cartella">Link a una cartella con i documenti</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
-        <input type="text" id="cartella" name="cartella" maxlength="500" data-p="cartellaP" placeholder="Drive, Dropbox o WeTransfer"><p class="err" data-e="cartella" hidden></p></div>
+        <input type="text" id="cartella" name="cartella" maxlength="500" data-p="cartellaP" placeholder="Drive, Dropbox o WeTransfer"><p class="opt" style="margin:8px 0 0" data-i="cartella1">In alternativa mandameli rispondendo all'email che hai ricevuto.</p><p class="err" data-e="cartella" hidden></p></div>
     </div></fieldset>
   <fieldset><legend><h2 data-i="s3">Il tuo progetto</h2></legend>
     <div class="box">
@@ -109,7 +110,7 @@
     <p class="opt" style="margin:0" data-i="rate">I modi di pagamento disponibili per te compaiono nella pagina di pagamento.</p></div>
   <div><button class="t go" id="invia"></button>
     <p class="err" id="errore" role="alert" style="margin-top:20px" hidden></p>
-    <p class="note" data-i="nota">Dopo l'invio si apre la pagina di pagamento.</p></div>
+    <p class="note" data-i="nota">Poi leggi e firmi l'incarico: tieni a portata di mano un documento di identità. Paghi solo dopo la firma.</p></div>
 </form>
 <div class="box" id="fatto" tabindex="-1" style="margin-top:32px" hidden><h2><span class="hl" id="f1"></span></h2><p class="m" id="f2"></p><div id="f4" hidden><a class="t go" style="display:inline-block;text-decoration:none" id="f-link"></a></div></div>
 </main>

@@ -3,7 +3,8 @@ const TL = {
   recedi:"Rinuncia at recesso", h1a:"May pagbabago", h1b:"sa plano?", lead:"Mas maaga mong sabihin, mas malaki ang rimborso.",
   p1:"Magkano ang rimborso", r1:"Higit 72 oras bago ang appointment", r2:"Mula 72 hanggang 48 oras bago", r3:"Mula 48 hanggang 24 oras bago", r4:"Kulang 24 oras bago, o hindi ka dumating",
   p2:"Porsiyento ng binayaran mo, kasama ang extra. Ang oras ng pagpapadala ng rinuncia ang binibilang, oras sa Italia. Kung ako ang mag-cancel, ikaw ang pipili: bagong petsa o buong rimborso.",
-  q1:"Kung bumili ka bilang privato", q2:"Binibigyan ka ng batas ng 14 na araw mula sa booking para umatras nang walang paliwanag. Kung aatras ka sa loob ng panahong iyon at hindi pa nagsisimula ang consulenza, ibabalik ko ang buong bayad, anuman ang porsiyento sa itaas.",
+  p3:"Para sa FATTIBILITÀ lang: kung hindi dumating ang mga documenti sa loob ng 10 working days mula sa paghingi, at wala kang ibinigay na tiyak na petsa, suspendido ang incarico. Kapag lampas 30 araw ang suspension, puwede kang umatras na may 40% rimborso, o magpatuloy na may dagdag na 30% sa bawat buwan ng paghihintay.",
+  q1:"Kung bumili ka bilang privato", q2:"Binibigyan ka ng batas ng 14 na araw mula sa pagpirma ng incarico para umatras nang walang paliwanag. Kung aatras ka sa loob ng panahong iyon at hindi pa nagsisimula ang consulenza, ibabalik ko ang buong bayad, anuman ang porsiyento sa itaas.",
   q3:"Kung hiniling mong gawin ang consulenza sa loob ng 14 na araw at umatras ka nang nasimulan na, babayaran mo lang ang bahaging nagawa na. Kapag tapos na ang consulenza, hindi na puwedeng umatras.",
   m1:"Umatras sa contratto dito", m2:"Nasa mga email ko ang code at nagsisimula ito sa AA. Makakatanggap ka agad ng resibo na may petsa at oras.",
   nome:"Pangalan at apelyido", email:"Email ng booking", codice:"Code", invia:"Kumpirmahin ang recesso"

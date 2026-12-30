@@ -51,7 +51,7 @@ input.r{position:absolute;opacity:0;width:1px;height:1px}
 /* campi */
 .q>label,.q>.lab{display:block;font-family:Testo,Simboli,Nunito,sans-serif;font-size:24px;line-height:1.1;margin-bottom:9px}
 .opt{font:500 15px Nunito,sans-serif;color:var(--soft)}
-input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:600 17px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;min-height:52px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=file],textarea{width:100%;font:600 17px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;min-height:52px}
 textarea{min-height:150px;resize:vertical;display:block}
 ::placeholder{color:var(--soft);opacity:1;font-weight:500}
 input:focus-visible,textarea:focus-visible{outline:0;background:#fff;box-shadow:4px 4px 0 var(--yellow)}
@@ -125,3 +125,17 @@ body:has(.pagina) .wrap{max-width:800px}
 .iva{display:block;font:600 15px/1.4 Nunito,sans-serif;margin-top:6px}
 .costo{text-align:right}
 @media(max-width:560px){.costo{text-align:left}}
+/* incarico */
+.passi{display:grid;gap:44px;margin-top:32px}
+.pagina .passi h2{margin:0 0 16px}.pagina .passi form{gap:0;margin:0}
+.atto{display:block;max-height:60vh;overflow:auto;font-size:16px;overflow-wrap:anywhere}
+.atto h3,.atto5 h3{font:400 24px/1.1 Testo,Simboli,Nunito,sans-serif;margin:22px 0 8px}
+.atto5 h3{margin-top:0}
+.atto p,.atto5 p{margin:0 0 10px}
+.punto{padding-left:18px;position:relative}.punto::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.atto .scala td,.atto5 .scala td{padding:8px 0;font-size:16px}
+.cifre{letter-spacing:6px;font-size:24px!important;max-width:240px}
+.atto:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.atto .scala td:last-child,.atto5 .scala td:last-child{font-size:22px}
+.atto .scala,.atto5 .scala{margin-bottom:14px}
+input[type=file]::file-selector-button{font:700 15px Nunito,sans-serif;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:12px;padding:5px 12px;margin-right:12px;cursor:pointer}
