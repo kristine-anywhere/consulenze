@@ -238,6 +238,7 @@ function prenota_(p) {
   sh.appendRow(COLONNE.map(c => testo_(x[c] === undefined ? '' : x[c])));
   if (f) salvaFattura_(x, f);
   SpreadsheetApp.flush();
+  prova_(() => cliente_(x, f));
 
   if (!paga) conferma_(sh, sh.getLastRow(), x);
   else prova_(() => scriviAlCliente_(x, x.Stato === 'Da pagare' ? 'pagare' : 'questionario'));
@@ -258,6 +259,7 @@ function questionario_(p) {
       .appendRow([new Date(), x.Codice, x.Nome].concat(chiavi.map(k => d[k])).map(testo_));
     scrivi_(sh, x.riga, { Stato: 'Da pagare', Questionario: 'Compilato' });
     x.Stato = 'Da pagare';
+    prova_(() => cliente_(x, f));
     prova_(() => evento_(x).setTitle(titolo_(x)));
     prova_(() => scriviAlCliente_(x, 'pagare'));
     prova_(() => avvisa_('Questionario compilato: ' + x.Nome, riepilogo_(x) + '\n\n' + chiavi.map(k => DOMANDE_TESTO[k] + ': ' + (d[k] || '-')).join('\n')));
@@ -312,6 +314,60 @@ function quota_(x, ora) {
 }
 function entro14_(x, ora) { return ora.getTime() - new Date(x.Data).getTime() <= 14 * 86400000 ? 'Sì' : 'No'; }
 
+/* ---------- Database generale ---------- */
+
+/**
+ * Aggiunge chi prenota alla tab CLIENTI del database dello studio, oppure completa la sua riga se c'è già.
+ * Non sovrascrive mai un dato esistente. Alla prenotazione è un "lead", con il pagamento diventa "cliente attuale".
+ * L'id del database sta nelle proprietà dello script (DATABASE), non nel codice: se manca, non fa nulla.
+ */
+function cliente_(x, f, pagato) {
+  const id = PropertiesService.getScriptProperties().getProperty('DATABASE');
+  if (!id) return;
+  const db = SpreadsheetApp.openById(id), sh = db.getSheetByName('CLIENTI');
+  const dati = sh.getDataRange().getValues(), col = dati[0].map(String);
+  ['ID_Cliente', 'Tipo_Contatto', 'Email', 'Telefono'].forEach(c => { if (!col.includes(c)) throw new Error('CLIENTI: manca la colonna ' + c); });
+  const v = (r, c) => String(r[col.indexOf(c)] === undefined ? '' : r[col.indexOf(c)]).trim();
+  const cifre = s => String(s || '').replace(/\D/g, ''), mail = x.Email.toLowerCase(), tel = cifre(x.Telefono).slice(-9);
+  const ditta = f && f.fchi === 'Attività', piva = ditta ? cifre(f.fpiva) : '', righe = dati.slice(1).map((r, i) => ({ r, n: i + 2 })).filter(y => v(y.r, 'ID_Cliente'));
+  // Prima l'email, poi la partita IVA, poi il telefono (solo se appartiene a una persona sola)
+  const perTel = tel.length === 9 ? righe.filter(y => cifre(v(y.r, 'Telefono')).slice(-9) === tel) : [];
+  const c = righe.find(y => [v(y.r, 'Email'), v(y.r, 'PEC')].some(e => e.toLowerCase() === mail)) ||
+    (piva && righe.find(y => cifre(v(y.r, 'P.IVA')) === piva)) || (perTel.length === 1 ? perTel[0] : null);
+
+  const nomi = x.Nome.split(/\s+/), indirizzo = f ? [f.fvia, [f.fcap, f.fcomune, f.fprov.toUpperCase()].filter(String).join(' '), f.fpaese].filter(String).join(', ') : '';
+  const pec = ditta && f.fsdi.includes('@');
+  const nuovi = { Tipo: f ? (ditta ? 'Impresa' : 'Privato') : '', Nome: nomi[0], Cognome: nomi.slice(1).join(' '), Email: x.Email, Telefono: cifre(x.Telefono),
+    Residenza: ditta ? '' : indirizzo, Azienda: ditta ? f.frag : '', Referente: ditta ? x.Nome : '', 'Sede Aziendale': ditta ? indirizzo : '',
+    'P.IVA': ditta ? f.fpiva : '', 'CF Azienda': ditta ? f.fcf.toUpperCase() : '', SDI: ditta && !pec ? f.fsdi : '', PEC: pec ? f.fsdi : '' };
+  const cella = s => /^0\d/.test(s) ? "'" + s : testo_(s); // gli zeri iniziali restano
+  const nota = 'Consulenza ' + x.Consulenza + ', ' + x.Codice + (x.Provenienza ? ', da ' + x.Provenienza : '');
+  let chi;
+  if (c) {
+    chi = v(c.r, 'ID_Cliente');
+    const scrivi = (k, s) => { if (col.includes(k)) sh.getRange(c.n, col.indexOf(k) + 1).setValue(s); };
+    Object.keys(nuovi).forEach(k => { if (nuovi[k] && col.includes(k) && !v(c.r, k)) scrivi(k, cella(nuovi[k])); });
+    const tipo = v(c.r, 'Tipo_Contatto');
+    if (pagato && ['', 'lead', 'cold lead', 'contatto'].includes(tipo)) scrivi('Tipo_Contatto', 'cliente attuale');
+    if (!v(c.r, 'note_contatto').includes(x.Codice)) scrivi('note_contatto', testo_([v(c.r, 'note_contatto'), nota].filter(String).join(' | ')));
+    scrivi('ultimo_entry', new Date());
+  } else {
+    const n = Math.max(0, ...righe.map(y => parseInt(v(y.r, 'ID_Cliente'), 10) || 0)) + 1;
+    chi = String(n).padStart(3, '0') + '-' + (ditta ? f.frag : x.Nome);
+    const riga = Object.assign({}, nuovi, { ID_Cliente: chi, 'Nuovo o Esistente': 'Nuovo', Tipo_Contatto: pagato ? 'cliente attuale' : 'lead',
+      ultimo_entry: new Date(), n_preventivi: 0, n_lavori: 0, fatturato: 0, note_contatto: nota });
+    const vuota = righe.length ? righe[righe.length - 1].n + 1 : 2;
+    sh.getRange(vuota, 1, 1, col.length).setValues([col.map(k => typeof riga[k] === 'string' ? (k === 'ID_Cliente' ? riga[k] : cella(riga[k])) : riga[k] === undefined ? '' : riga[k])]);
+  }
+  if (f && !ditta && f.fcf) prova_(() => { // il codice fiscale dei privati sta nell'anagrafica riservata
+    const a = db.getSheetByName('ANAGRAFICA_RISERVATA'), t = a.getDataRange().getValues(), h = t[0].map(String), iC = h.indexOf('cliente_id'), iF = h.indexOf('cf_referente');
+    if (iC < 0 || iF < 0) return;
+    const i = t.findIndex((r, k) => k && r[iC] === chi);
+    if (i < 0) a.appendRow(h.map(k => ({ id: Utilities.getUuid().replace(/-/g, '').slice(0, 10), cliente_id: chi, cf_referente: f.fcf.toUpperCase() })[k] || ''));
+    else if (!t[i][iF]) a.getRange(i + 1, iF + 1).setValue(f.fcf.toUpperCase());
+  });
+}
+
 /* ---------- Quando cambi lo stato nel foglio ---------- */
 
 /** "Pagata" conferma l'appuntamento e scrive al cliente. "Scaduta" o "Disdetta" liberano l'orario. */
@@ -332,6 +388,7 @@ function conferma_(sh, riga, x) {
     const i = n > 0 ? f.getRange(2, 2, n, 1).getValues().findIndex(r => r[0] === x.Codice) : -1;
     if (i >= 0) f.getRange(i + 2, COLONNE_F.indexOf('Pagata il') + 1).setValue(new Date());
   });
+  if (Number(x.Importo) > 0) prova_(() => cliente_(x, null, true));
   prova_(() => evento_(x).setTitle(titolo_(x)));
   let meet = '';
   prova_(() => {

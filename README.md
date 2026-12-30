@@ -20,6 +20,8 @@ Crea quattro link di pagamento: **€ 156**, **€ 195** (sera), **€ 226,20** 
 
 Se cambi lo script: **Gestisci deployment > Modifica > Nuova versione**, così l'URL resta lo stesso.
 
+**Database generale.** In **Impostazioni progetto > Proprietà script** aggiungi `DATABASE` con l'id del foglio dello studio. Chi prenota entra in CLIENTI come `lead` e diventa `cliente attuale` quando segni **Pagata**. Se c'è già (stessa email, partita IVA o telefono) la sua riga viene solo completata, mai sovrascritta. Il codice fiscale dei privati va in ANAGRAFICA_RISERVATA. Senza la proprietà il collegamento è spento.
+
 ## 3. Pagine
 **Settings > Pages > Deploy from a branch > main / (root)**. Con il piano gratuito il repository deve essere pubblico.
 
