@@ -1,5 +1,5 @@
 /* Incolla qui l'URL della Web App di Apps Script, quello che finisce con /exec (vedi README). Vuoto = anteprima. */
-const ENDPOINT = "";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx1v3VRmYQXnQwG5SQnLsjNYqfKLQ-b8YqN3oLSmIeyQc7AR3SeFP-7PfOAUpKtwYO1/exec";
 
 /* Strumenti comuni alle pagine */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
