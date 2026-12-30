@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionario fattibilità | Anywhere Architecture</title>
+<meta name="description" content="Il questionario per preparare lo studio di fattibilità.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F8F7F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FCDB8A'/%3E%3Cpath d='M7 25V13l9-6 9 6v12z' fill='none' stroke='%2345496A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo" id="demo" hidden>Anteprima: nessun dato viene inviato.</div>
+<div class="wrap">
+<header>
+  <a class="t brand" href="./" style="text-decoration:none">Anywhere Architecture</a>
+  <div class="lang" role="group" aria-label="Lingua / Wika">
+    <button type="button" data-l="it" aria-pressed="true">Italiano</button>
+    <button type="button" data-l="tl" aria-pressed="false">Taglish</button>
+  </div>
+</header>
+<main class="pagina">
+  <h1><span data-i="h1a">Raccontami lo</span> <span class="hl" data-i="h1b">spazio</span></h1>
+  <p class="m lead" data-i="lead">È la base dell'analisi. Se qualcosa non lo sai, scrivi che non lo sai: è già un'informazione.</p>
+<form id="form" novalidate style="gap:44px">
+  <fieldset><legend><h2 data-i="s1">Lo spazio</h2></legend>
+    <div class="box">
+      <div class="q"><label for="indirizzo"><span data-i="indirizzo">Indirizzo completo</span></label>
+        <input type="text" id="indirizzo" name="indirizzo" maxlength="200" data-p="indirizzoP" placeholder="Via, numero civico, Comune"><p class="err" data-e="indirizzo" hidden></p></div>
+      <div class="q"><label for="uso"><span data-i="uso">Cosa vuoi farci?</span></label>
+        <input type="text" id="uso" name="uso" maxlength="300" data-p="usoP" placeholder="Per esempio: bar con cucina, casa per quattro persone"><p class="err" data-e="uso" hidden></p></div>
+      <div class="q"><label for="attuale"><span data-i="attuale">Cosa c'è adesso o cosa c'era prima?</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="text" id="attuale" name="attuale" maxlength="300" data-p="attualeP" placeholder="Per esempio: negozio di abbigliamento, vuoto da un anno"><p class="err" data-e="attuale" hidden></p></div>
+      <div class="two">
+      <div class="q"><label for="mq"><span data-i="mq">Quanti metri quadri?</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="text" id="mq" name="mq" maxlength="60"><p class="err" data-e="mq" hidden></p></div>
+      <div class="q"><label for="piano"><span data-i="piano">A che piano?</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="text" id="piano" name="piano" maxlength="60" data-p="pianoP" placeholder="Anche interrato o soppalco"><p class="err" data-e="piano" hidden></p></div>
+      </div>
+      <div class="q" role="group" aria-labelledby="l-titolo"><span class="lab" id="l-titolo" data-i="titolo">Come lo prendi?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="radio" name="titolo" value="Affitto"><span data-i="titolo0">Affitto</span></label>
+          <label class="chip"><input class="r" type="radio" name="titolo" value="Acquisto"><span data-i="titolo1">Acquisto</span></label>
+          <label class="chip"><input class="r" type="radio" name="titolo" value="Subentro"><span data-i="titolo2">Subentro</span></label>
+          <label class="chip"><input class="r" type="radio" name="titolo" value="È già mio"><span data-i="titolo3">È già mio</span></label>
+        </div></div>
+    </div></fieldset>
+  <fieldset><legend><h2 data-i="s2">I documenti</h2></legend>
+    <div class="box">
+      <div class="q" role="group" aria-labelledby="l-documenti"><span class="lab" id="l-documenti" data-i="documenti">Quali documenti hai già?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Planimetria"><span data-i="documenti0">Planimetria</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Visura catastale"><span data-i="documenti1">Visura catastale</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Contratto o proposta"><span data-i="documenti2">Contratto o proposta</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Pratiche edilizie"><span data-i="documenti3">Pratiche edilizie</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Annuncio"><span data-i="documenti4">Annuncio</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Foto"><span data-i="documenti5">Foto</span></label>
+          <label class="chip"><input class="r" type="checkbox" name="documenti" value="Ancora nessuno"><span data-i="documenti6">Ancora nessuno</span></label>
+        </div></div>
+      <div class="q"><label for="cartella"><span data-i="cartella">Link a una cartella con i documenti</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="text" id="cartella" name="cartella" maxlength="500" data-p="cartellaP" placeholder="Drive, Dropbox o WeTransfer"><p class="err" data-e="cartella" hidden></p></div>
+    </div></fieldset>
+  <fieldset><legend><h2 data-i="s3">Il tuo progetto</h2></legend>
+    <div class="box">
+      <div class="q"><label for="lavori"><span data-i="lavori">Che lavori hai in mente?</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <textarea id="lavori" name="lavori" maxlength="2000" data-p="lavoriP" placeholder="Muri, bagni, cucina, vetrine, impianti, dehor"></textarea><p class="err" data-e="lavori" hidden></p></div>
+      <div class="q"><label for="scadenza"><span data-i="scadenza">Entro quando devi decidere?</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="text" id="scadenza" name="scadenza" maxlength="200" data-p="scadenzaP" placeholder="Per esempio: firma prevista il 15 febbraio"><p class="err" data-e="scadenza" hidden></p></div>
+      <div class="q"><label for="domande"><span data-i="domande">Quali domande vuoi risolvere?</span></label>
+        <textarea id="domande" name="domande" maxlength="2000" data-p="domandeP" placeholder="Le tre più importanti, in ordine"></textarea><p class="err" data-e="domande" hidden></p></div>
+    </div></fieldset>
+  <fieldset><legend><h2 data-i="fs">Per la fattura</h2></legend>
+    <div class="box">
+      <div class="q" role="group" aria-labelledby="l-fchi"><span class="lab" id="l-fchi" data-i="fchi">A chi va intestata?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="radio" name="fchi" value="Privato"><span data-i="fchi1">A me, come privato</span></label>
+          <label class="chip"><input class="r" type="radio" name="fchi" value="Attività"><span data-i="fchi2">A un'attività o partita IVA</span></label>
+        </div><p class="err" data-e="fchi" hidden></p></div>
+      <div id="fdati" style="display:grid;gap:26px" hidden>
+      <div class="q" data-f="Privato"><label for="fcf">Codice fiscale</label>
+        <input type="text" id="fcf" name="fcf" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" data-e="fcf" hidden></p></div>
+      <div class="q" data-f="Attività"><label for="frag" data-i="frag">Ragione sociale</label>
+        <input type="text" id="frag" name="frag" maxlength="150" autocomplete="organization" data-p="fragP" placeholder="Il nome dell'attività come in visura"><p class="err" data-e="frag" hidden></p></div>
+      <div class="two" data-f="Attività">
+        <div class="q"><label for="fpiva">Partita IVA</label>
+          <input type="text" id="fpiva" name="fpiva" maxlength="20" autocomplete="off"><p class="err" data-e="fpiva" hidden></p></div>
+        <div class="q"><label for="fsdi"><span data-i="fsdi">Codice SDI o PEC</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+          <input type="text" id="fsdi" name="fsdi" maxlength="100" autocomplete="off" spellcheck="false"><p class="err" data-e="fsdi" hidden></p></div>
+      </div>
+      <div class="q"><label for="fvia" data-i="fvia">Indirizzo di residenza o della sede</label>
+        <input type="text" id="fvia" name="fvia" maxlength="150" autocomplete="street-address" data-p="fviaP" placeholder="Via e numero civico"><p class="err" data-e="fvia" hidden></p></div>
+      <div class="two">
+        <div class="q"><label for="fcomune">Comune</label>
+          <input type="text" id="fcomune" name="fcomune" maxlength="100" autocomplete="address-level2"><p class="err" data-e="fcomune" hidden></p></div>
+        <div class="q"><label for="fcap">CAP</label>
+          <input type="text" id="fcap" name="fcap" maxlength="12" autocomplete="postal-code"><p class="err" data-e="fcap" hidden></p></div>
+        <div class="q"><label for="fprov">Provincia</label>
+          <input type="text" id="fprov" name="fprov" maxlength="30" autocomplete="address-level1" data-p="fprovP" placeholder="MI"><p class="err" data-e="fprov" hidden></p></div>
+        <div class="q"><label for="fpaese" data-i="fpaese">Paese</label>
+          <input type="text" id="fpaese" name="fpaese" maxlength="60" autocomplete="country-name" value="Italia"><p class="err" data-e="fpaese" hidden></p></div>
+      </div>
+      </div>
+    </div></fieldset>
+
+  <div class="trap" aria-hidden="true"><label>Sito web<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+  <div class="box"><div class="somma" style="border:0;padding:0"><span class="m" data-i="costo">Studio di fattibilità</span><span class="costo"><span class="t" id="s-prezzo"></span><span class="iva" id="s-iva"></span></span></div>
+    <p class="opt" style="margin:0" data-i="rate">I modi di pagamento disponibili per te compaiono nella pagina di pagamento.</p></div>
+  <div><button class="t go" id="invia"></button>
+    <p class="err" id="errore" role="alert" style="margin-top:20px" hidden></p>
+    <p class="note" data-i="nota">Dopo l'invio si apre la pagina di pagamento.</p></div>
+</form>
+<div class="box" id="fatto" tabindex="-1" style="margin-top:32px" hidden><h2><span class="hl" id="f1"></span></h2><p class="m" id="f2"></p><div id="f4" hidden><a class="t go" style="display:inline-block;text-decoration:none" id="f-link"></a></div></div>
+</main>
+</div>
+<div class="wrap"><footer><span>Kristine Hazel Macatangay, architetta</span><a href="https://www.instagram.com/anywhere.architecture" rel="noopener">@anywhere.architecture</a><a href="rinuncia.html" data-i="recedi">Rinuncia e recesso</a><a href="privacy.html">Privacy</a></footer></div>
+<script src="config.js"></script>
+<script src="fattura.js"></script>
+<script src="questionario.js"></script>
+</body>
+</html>

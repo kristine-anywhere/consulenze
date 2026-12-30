@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinuncia e recesso | Anywhere Architecture</title>
+<meta name="description" content="Policy di rinuncia, no show e recesso delle consulenze.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F8F7F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FCDB8A'/%3E%3Cpath d='M7 25V13l9-6 9 6v12z' fill='none' stroke='%2345496A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo" id="demo" hidden>Anteprima: nessun dato viene inviato.</div>
+<div class="wrap">
+<header>
+  <a class="t brand" href="./" style="text-decoration:none">Anywhere Architecture</a>
+  <div class="lang" role="group" aria-label="Lingua / Wika">
+    <button type="button" data-l="it" aria-pressed="true">Italiano</button>
+    <button type="button" data-l="tl" aria-pressed="false">Taglish</button>
+  </div>
+</header>
+<main class="pagina">
+  <h1><span data-i="h1a">Cambi</span> <span class="hl" data-i="h1b">programma?</span></h1>
+  <p class="m lead" data-i="lead">Prima me lo dici, più ti rimborso.</p>
+  <h2 data-i="p1">Quanto ti rimborso</h2>
+  <div class="box"><table class="scala">
+    <tr><td data-i="r1">Più di 72 ore prima</td><td>80%</td></tr>
+    <tr><td data-i="r2">Tra 72 e 48 ore prima</td><td>60%</td></tr>
+    <tr><td data-i="r3">Tra 48 e 24 ore prima</td><td>30%</td></tr>
+    <tr><td data-i="r4">Meno di 24 ore prima, o non ti presenti</td><td>0%</td></tr>
+  </table></div>
+  <p class="note" data-i="p2">Percentuale dell'importo pagato, extra compresi. Conta l'ora in cui invii la rinuncia, ora italiana. Se annullo io, scegli tu: nuova data o rimborso completo.</p>
+  <h2 data-i="q1">Se hai acquistato come privato</h2>
+  <p data-i="q2">La legge ti dà 14 giorni dalla prenotazione per recedere senza spiegazioni. Se recedi entro quel termine e la consulenza non è ancora iniziata, ti rimborso tutto, qualunque sia la percentuale qui sopra.</p>
+  <p data-i="q3">Se hai chiesto di fare la consulenza entro i 14 giorni e recedi a lavoro iniziato, paghi solo la parte già svolta. A consulenza conclusa il recesso non è più possibile.</p>
+  <h2 data-i="m1">Recedi dal contratto qui</h2>
+  <p data-i="m2">Il codice è nelle email che ti ho mandato e inizia con AA. Ricevi subito una ricevuta con data e ora.</p>
+  <form id="form" class="box" novalidate>
+    <div class="q"><label for="nome" data-i="nome">Nome e cognome</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="100"><p class="err" data-e="nome" hidden></p></div>
+    <div class="two">
+      <div class="q"><label for="email" data-i="email">Email della prenotazione</label><input type="email" id="email" name="email" autocomplete="email" maxlength="150"><p class="err" data-e="email" hidden></p></div>
+      <div class="q"><label for="codice" data-i="codice">Codice</label><input type="text" id="codice" name="codice" maxlength="12" placeholder="AA-" autocapitalize="characters" autocomplete="off"><p class="err" data-e="codice" hidden></p></div>
+    </div>
+    <div class="trap" aria-hidden="true"><label>Sito web<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+    <div><button class="t go" id="invia" data-i="invia">Conferma recesso</button><p class="err" id="errore" role="alert" style="margin-top:20px" hidden></p></div>
+  </form>
+  <div class="box" id="fatto" tabindex="-1" style="margin-top:20px" hidden><h2 style="margin:0"><span class="hl" id="f1"></span></h2><p class="m" id="f2"></p></div>
+</main>
+</div>
+<div class="wrap"><footer><span>Kristine Hazel Macatangay, architetta</span><a href="https://www.instagram.com/anywhere.architecture" rel="noopener">@anywhere.architecture</a><a href="rinuncia.html" data-i="recedi">Rinuncia e recesso</a><a href="privacy.html">Privacy</a></footer></div>
+<script src="config.js"></script>
+<script src="rinuncia.js"></script>
+</body>
+</html>

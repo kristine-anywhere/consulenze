@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota una consulenza | Anywhere Architecture</title>
+<meta name="description" content="Un dubbio su un locale o una casa? Scegli la consulenza, raccontami il caso e prenota data e ora.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FCDB8A'/%3E%3Cpath d='M7 25V13l9-6 9 6v12z' fill='none' stroke='%2345496A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F8F7F3">
+<meta property="og:title" content="Prima di firmare, parliamone">
+<meta property="og:description" content="Prenota una consulenza con Anywhere Architecture.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo" id="demo" hidden>Anteprima: orari di esempio, nessun dato viene inviato e non si paga nulla.</div>
+<div class="wrap">
+<header>
+  <div class="t brand">Anywhere Architecture</div>
+  <div class="lang" role="group" aria-label="Lingua / Wika">
+    <button type="button" data-l="it" aria-pressed="true">Italiano</button>
+    <button type="button" data-l="tl" aria-pressed="false">Taglish</button>
+  </div>
+</header>
+<main>
+<section class="intro">
+  <h1><span data-i="h1a">Prima di firmare,</span> <span class="hl" data-i="h1b">parliamone</span></h1>
+  <p class="m lead" data-i="lead">Scegli la consulenza, raccontami il caso e prenota data e ora.</p>
+  <svg class="art" id="art" viewBox="0 0 877 760" role="img" aria-label="Disegno di un locale con la sala al piano interrato, che si colora mentre compili il form">
+    <path class="y y3" d="M281 500 150 733H412Z"/>
+    <path class="y y1" d="M205 67H537L566 137V150a32.4 32.4 0 0 1-64.8 0 32.4 32.4 0 0 1-64.8 0 32.4 32.4 0 0 1-64.8 0 32.4 32.4 0 0 1-64.8 0 32.4 32.4 0 0 1-64.8 0 32.4 32.4 0 0 1-65 0V137Z"/>
+    <path class="y y2" d="M49 187A39 39 0 0 1 127 187 33 33 0 0 1 143 243 46 46 0 0 1 88 306 46 46 0 0 1 32 243 33 33 0 0 1 49 187Z"/>
+    <path class="y y4" d="M476 742V691H523V640H570V589H617V537H664V486H710V435H804V486H761V537H715V589H669V640H622V691H575V742Z"/>
+    <path class="y y5" d="M377 185H540V325H377Z"/>
+    <g class="s">
+      <path d="M16 380H861M88 380V222M88 288 62 260M88 268 113 240"/>
+      <path d="M49 187A39 39 0 0 1 127 187 33 33 0 0 1 143 243 46 46 0 0 1 88 306 46 46 0 0 1 32 243 33 33 0 0 1 49 187Z"/>
+      <path d="M205 67V18H537V67M205 67H537M205 67 177 137H566L537 67M258 67 242 137M315 67 306 137M372 67V137M429 67 437 137M485 67 502 137"/>
+      <path d="M177 137V150a32.4 32.4 0 0 0 64.8 0 32.4 32.4 0 0 0 64.8 0 32.4 32.4 0 0 0 64.8 0 32.4 32.4 0 0 0 64.8 0 32.4 32.4 0 0 0 64.8 0 32.4 32.4 0 0 0 65 0V137"/>
+      <path d="M242 137V150M306.6 137V150M371.4 137V150M436 137V150M501 137V150M203 188V380M540 188V380M377 188V325H540"/>
+      <path d="M594 380V437H84V742H575"/>
+      <path d="M476 742V691H575V742M523 691V640H622V691H575M570 640V589H669V640H622M617 589V537H715V589H669M664 537V486H761V537H715M710 486V435H804M804 380V486H761"/>
+      <path d="M281 437V490M246 532a35.5 36 0 0 1 71 0ZM267 541a14.5 11 0 0 0 29 0"/>
+      <path d="M281 645V712M254 738a28 22 0 0 1 56 0"/>
+      <ellipse cx="281" cy="627" rx="71" ry="15"/>
+      <path id="ch" d="M145 640 151 670M162 668H206a14 12 0 0 1 0 24H162a14 12 0 0 1 0-24ZM152 700 145 736M213 700 220 736"/>
+      <path d="M417 640 411 670M400 668H356a14 12 0 0 0 0 24H400a14 12 0 0 0 0-24ZM410 700 417 736M349 700 342 736"/>
+    </g>
+    <rect class="f" x="240" y="211" width="100" height="169" rx="9"/><circle cx="313" cy="296" r="9" fill="#F8F7F3"/>
+    <path class="f" d="M126 588C126 562 160 566 168 596 175 622 176 646 149 648 139 650 137 640 126 588ZM437 588C437 562 403 566 395 596 388 622 387 646 414 648 424 650 426 640 437 588Z"/>
+  </svg>
+  <p class="m hint" id="hint" aria-live="polite"></p>
+</section>
+
+<section id="area">
+<form id="form" novalidate>
+  <fieldset>
+    <legend><h2 data-i="s1">Cosa ti serve?</h2></legend>
+    <div class="cards">
+      <label class="card"><input class="r" type="radio" name="consulenza" value="SMART"><span class="dot"></span>
+        <span class="t n">Smart</span><span class="m d" data-i="smart">Per un dubbio urgente</span>
+        <ul><li data-i="smart1">Video call di 60-90 minuti</li><li data-i="rep">Report con riepilogo e piano d'azione</li></ul><span class="t p">€ 156</span><span class="iva">€ 150 + 4% CNPAIA € 6</span></label>
+      <label class="card"><input class="r" type="radio" name="consulenza" value="FATTIBILITÀ"><span class="dot"></span>
+        <span class="t n">Fattibilità</span><span class="m d" data-i="fatt">Per capire se lo spazio fa per te</span>
+        <ul><li data-i="fatt1">Analisi di normative e prassi burocratiche</li><li data-i="rep">Report con riepilogo e piano d'azione</li></ul><span class="t p">€ 364</span><span class="iva">€ 350 + 4% CNPAIA € 14</span></label>
+      <label class="card wide"><input class="r" type="radio" name="consulenza" value="CALL 15 MIN"><span class="dot"></span>
+        <span class="t n" data-i="boh">Non lo so ancora</span><span class="m d" data-i="boh1">Telefonata gratuita di 15 minuti per capire come posso aiutarti</span></label>
+    </div>
+    <p class="err" data-e="consulenza" hidden></p>
+    <p class="note" data-i="tariffe">Tasse incluse. Esclusi sopralluoghi e pratiche edilizie o burocratiche.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-i="s2">Raccontami il caso</h2></legend>
+    <div class="box">
+      <div class="q" role="group" aria-labelledby="l-spazio"><span class="lab" id="l-spazio" data-i="spazio">Di che spazio parliamo?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="radio" name="spazio" value="Locale o attività"><span data-i="sp1">Locale o attività</span></label>
+          <label class="chip"><input class="r" type="radio" name="spazio" value="Casa"><span data-i="sp2">Casa</span></label>
+          <label class="chip"><input class="r" type="radio" name="spazio" value="Altro"><span data-i="sp3">Altro</span></label>
+        </div><p class="err" data-e="spazio" hidden></p></div>
+      <div class="q" role="group" aria-labelledby="l-fase"><span class="lab" id="l-fase" data-i="fase">A che punto sei?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="radio" name="fase" value="Sto cercando"><span data-i="fa1">Sto cercando</span></label>
+          <label class="chip"><input class="r" type="radio" name="fase" value="Trovato, non ancora firmato"><span data-i="fa2">Trovato, non ho ancora firmato</span></label>
+          <label class="chip"><input class="r" type="radio" name="fase" value="Già firmato"><span data-i="fa3">Ho già firmato</span></label>
+        </div><p class="err" data-e="fase" hidden></p></div>
+      <div class="q"><label for="luogo" data-i="luogo">In quale Comune e zona?</label>
+        <input type="text" id="luogo" name="luogo" maxlength="150" data-p="luogoP" placeholder="Per esempio: Milano, zona Loreto"><p class="err" data-e="luogo" hidden></p></div>
+      <div class="q"><label for="racconto" data-i="racconto">Qual è il tuo dubbio?</label>
+        <textarea id="racconto" name="racconto" maxlength="3000" data-p="raccontoP" placeholder="Cosa vuoi fare e cosa ti preoccupa. Va bene anche in disordine."></textarea><p class="err" data-e="racconto" hidden></p></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-i="s3">Come ti trovo?</h2></legend>
+    <div class="box">
+      <div class="two">
+        <div class="q"><label for="nome" data-i="nome">Nome e cognome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" maxlength="100"><p class="err" data-e="nome" hidden></p></div>
+        <div class="q"><label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="150"><p class="err" data-e="email" hidden></p></div>
+      </div>
+      <div class="q"><label for="telefono"><span data-i="telefono">Telefono o WhatsApp</span> <span class="opt" id="opt" data-i="opt">(facoltativo)</span></label>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" maxlength="40"><p class="err" data-e="telefono" hidden></p></div>
+    </div>
+  </fieldset>
+
+  <fieldset id="cal" hidden>
+    <legend><h2 data-i="s4">Quando ci vediamo?</h2></legend>
+    <div class="box">
+      <div class="nota" data-solo="SMART"><p data-i="n1">Dopo le 18:00 la consulenza costa il 25% in più. Nel weekend e nei giorni festivi il 45% in più.</p></div>
+      <div class="nota" data-solo="FATTIBILITÀ"><p data-i="n2">Ora non paghi nulla. Ricevi un'email con un questionario: quando lo hai compilato si apre la pagina di pagamento.</p><p data-i="n3">L'appuntamento è confermato solo con questionario e pagamento completati.</p></div>
+      <div class="nota" data-solo="CALL 15 MIN"><p data-i="n4">Quindici minuti al telefono, gratis. Ti chiamo io al numero che mi lasci.</p></div>
+      <div class="q" id="slot-q" tabindex="-1" style="outline:0">
+        <div class="mese"><button type="button" id="prima" aria-label="Mese precedente"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div class="t" id="mese" aria-live="polite"></div><button type="button" id="dopo" aria-label="Mese successivo"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div>
+        <div class="gg" id="gg"></div>
+        <p class="legenda" data-solo="SMART"><i></i><span data-i="leg">Weekend e festivi, +45%</span></p>
+        <p id="stato" role="status" style="margin:14px 0 0;font-weight:700"></p>
+      </div>
+      <div class="q" id="ore-q" role="group" aria-labelledby="l-ore" hidden><span class="lab" id="l-ore"></span><div class="chips" id="ore"></div>
+        <p class="opt" style="margin:10px 0 0" data-i="fuso">Ora italiana.</p></div>
+      <p class="err" data-e="slot" style="margin:0" hidden></p>
+      <div class="somma" id="somma" hidden><span class="m" id="s-quando"></span><span class="costo"><span class="t" id="s-prezzo"></span><span class="iva" id="s-iva"></span></span></div>
+      <p class="opt" id="q-rate" style="margin:0" data-i="rate" hidden>I modi di pagamento disponibili per te compaiono nella pagina di pagamento.</p>
+    </div>
+  </fieldset>
+
+  <fieldset id="fattura" hidden><legend><h2 data-i="fs">Per la fattura</h2></legend>
+    <div class="box">
+      <div class="q" role="group" aria-labelledby="l-fchi"><span class="lab" id="l-fchi" data-i="fchi">A chi va intestata?</span>
+        <div class="chips">
+          <label class="chip"><input class="r" type="radio" name="fchi" value="Privato"><span data-i="fchi1">A me, come privato</span></label>
+          <label class="chip"><input class="r" type="radio" name="fchi" value="Attività"><span data-i="fchi2">A un'attività o partita IVA</span></label>
+        </div><p class="err" data-e="fchi" hidden></p></div>
+      <div id="fdati" style="display:grid;gap:26px" hidden>
+      <div class="q" data-f="Privato"><label for="fcf">Codice fiscale</label>
+        <input type="text" id="fcf" name="fcf" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" data-e="fcf" hidden></p></div>
+      <div class="q" data-f="Attività"><label for="frag" data-i="frag">Ragione sociale</label>
+        <input type="text" id="frag" name="frag" maxlength="150" autocomplete="organization" data-p="fragP" placeholder="Il nome dell'attività come in visura"><p class="err" data-e="frag" hidden></p></div>
+      <div class="two" data-f="Attività">
+        <div class="q"><label for="fpiva">Partita IVA</label>
+          <input type="text" id="fpiva" name="fpiva" maxlength="20" autocomplete="off"><p class="err" data-e="fpiva" hidden></p></div>
+        <div class="q"><label for="fsdi"><span data-i="fsdi">Codice SDI o PEC</span> <span class="opt" data-i="opt">(facoltativo)</span></label>
+          <input type="text" id="fsdi" name="fsdi" maxlength="100" autocomplete="off" spellcheck="false"><p class="err" data-e="fsdi" hidden></p></div>
+      </div>
+      <div class="q"><label for="fvia" data-i="fvia">Indirizzo di residenza o della sede</label>
+        <input type="text" id="fvia" name="fvia" maxlength="150" autocomplete="street-address" data-p="fviaP" placeholder="Via e numero civico"><p class="err" data-e="fvia" hidden></p></div>
+      <div class="two">
+        <div class="q"><label for="fcomune">Comune</label>
+          <input type="text" id="fcomune" name="fcomune" maxlength="100" autocomplete="address-level2"><p class="err" data-e="fcomune" hidden></p></div>
+        <div class="q"><label for="fcap">CAP</label>
+          <input type="text" id="fcap" name="fcap" maxlength="12" autocomplete="postal-code"><p class="err" data-e="fcap" hidden></p></div>
+        <div class="q"><label for="fprov">Provincia</label>
+          <input type="text" id="fprov" name="fprov" maxlength="30" autocomplete="address-level1" data-p="fprovP" placeholder="MI"><p class="err" data-e="fprov" hidden></p></div>
+        <div class="q"><label for="fpaese" data-i="fpaese">Paese</label>
+          <input type="text" id="fpaese" name="fpaese" maxlength="60" autocomplete="country-name" value="Italia"><p class="err" data-e="fpaese" hidden></p></div>
+      </div>
+      </div>
+    </div></fieldset>
+
+  <div style="display:grid;gap:16px" id="consensi" hidden>
+    <div class="q"><label class="ok"><input type="checkbox" name="privacy" value="Sì"><span><span data-i="priv">Ho letto l'</span><a href="privacy.html" target="_blank" rel="noopener" data-i="priv2">informativa privacy</a></span></label><p class="err" data-e="privacy" hidden></p></div>
+    <div class="q" data-paga><label class="ok"><input type="checkbox" name="policy" value="Sì"><span><span data-i="pol">Accetto la </span><a href="rinuncia.html" target="_blank" rel="noopener" data-i="pol2">policy di rinuncia e no show</a></span></label><p class="err" data-e="policy" hidden></p></div>
+    <div class="q" data-paga><label class="ok"><input type="checkbox" name="anticipo" value="Sì"><span data-i="ant">Chiedo che la consulenza si svolga nella data scelta e dichiaro di essere consapevole che, anche se si svolge entro i 14 giorni previsti per il recesso, una volta svolta non è più possibile recedere.</span></label><p class="err" data-e="anticipo" hidden></p></div>
+  </div>
+  <div class="trap" aria-hidden="true"><label>Sito web<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+  <div><button class="t go" id="invia"></button>
+    <p class="err" id="errore" role="alert" style="margin-top:20px" hidden></p>
+    <p class="note" id="sotto"></p></div>
+</form>
+<div class="box" id="fatto" tabindex="-1" hidden>
+  <h2><span class="hl" id="f1"></span></h2>
+  <p class="m" id="f2"></p>
+  <p id="f3"></p>
+  <div id="f4" hidden><a class="t go" style="display:inline-block;text-decoration:none" id="f-link"></a></div>
+</div>
+</section>
+</main>
+</div>
+<div class="wrap"><footer><span>Kristine Hazel Macatangay, architetta</span><a href="https://www.instagram.com/anywhere.architecture" rel="noopener">@anywhere.architecture</a><a href="rinuncia.html" data-i="recedi">Rinuncia e recesso</a><a href="privacy.html">Privacy</a></footer></div>
+
+<script src="config.js"></script>
+<script src="fattura.js"></script>
+<script src="prenota.js"></script>
+</body>
+</html>
